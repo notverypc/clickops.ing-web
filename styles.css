@@ -319,6 +319,20 @@ pre code {
   border: 1px solid var(--border);
 }
 
+/* Each screenshot comes in light and dark; show the one matching the site's theme.
+   Hidden lazy images aren't downloaded. */
+.screenshots img.shot-dark {
+  display: none;
+}
+
+html.dark .screenshots img.shot-light {
+  display: none;
+}
+
+html.dark .screenshots img.shot-dark {
+  display: block;
+}
+
 .screenshots figcaption {
   margin-top: 0.5rem;
   color: var(--muted);
