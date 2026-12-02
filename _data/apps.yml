@@ -4,7 +4,7 @@
 # app_store_url: set when the app goes live, shown when status is Available
 - name: D!stance
   url: /distancetracker/
-  tagline: Your walking and running distances, compared with last week, month and year.
+  tagline: Your walking, running, cycling and swimming distances, compared with last week, month and year.
   icon: /assets/images/distance/icon.png
   platforms: [iPhone]
   status: Available

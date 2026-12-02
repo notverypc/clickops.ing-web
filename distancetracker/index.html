@@ -2,7 +2,7 @@
 layout: default
 title: D!stance
 permalink: /distancetracker/
-excerpt: D!stance shows how far you have walked and run, and your steps, so you can compare your week, month and year. It only reads what is saved in Apple Health.
+excerpt: D!stance shows how far you have walked, run, cycled or swum, and your steps, so you can compare your week, month and year. It only reads what is saved in Apple Health.
 ---
 {% assign app = site.data.apps | where: "url", page.url | first %}
 <div class="container post-page">
@@ -11,26 +11,30 @@ excerpt: D!stance shows how far you have walked and run, and your steps, so you 
       <img class="app-icon app-icon-large" src="{{ '/assets/images/distance/icon.png' | relative_url }}" alt="D!stance app icon" width="96" height="96" />
       <h1>D!stance</h1>
       {% if app.status %}<div class="post-meta"><span class="post-category">{{ app.status }}</span></div>{% endif %}
-      <p class="post-subtitle">Your walks, runs and steps, compared with last week, month and year.</p>
+      <p class="post-subtitle">Your walks, runs, rides, swims and steps, compared with last week, month and year.</p>
       {% if app.status == "Available" and app.app_store_url %}<p><a href="{{ app.app_store_url }}">Free on the App Store</a> for iPhone.</p>{% endif %}
     </header>
     <section class="post-content">
-      <p>D!stance is a simple iPhone app that shows your walking and running distances. You can see how far you've gone this week, this month and this year, and how that compares with the same point in the week, month and year before.</p>
+      <p>D!stance is a simple iPhone app that shows how far you walk, run, cycle or swim. You can see how far you've gone this week, this month and this year, and how that compares with the same point in the week, month and year before.</p>
       <p>It counts your steps too, against a daily target you choose. Today is compared with the same day last week at the same time. Steps are kept separate and never add to your distance.</p>
       <p>It shows how long you've spent walking and running too, as moving time that leaves out any pauses, compared in the same way.</p>
+      <p>Walks and runs are counted to start with. In Settings you can also switch on hiking, wheelchair, cycling and swimming (pool and open water), and choose which activity to show on each screen and widget.</p>
       <p>Widgets put your distance, moving time, a year of activity and today's steps on your Home Screen, so you can check how you're doing without opening the app.</p>
     </section>
     <div class="screenshots">
       <figure>
-        <img src="{{ '/assets/images/distance/summary.png' | relative_url }}" alt="The Summary screen, showing today's steps against the target and today's moving time, each compared with the same day last week, then distance this week and this month." width="724" height="1573" loading="lazy">
+        <img class="shot-light" src="{{ '/assets/images/distance/summary.png' | relative_url }}" alt="The Summary screen, showing today's steps against the target and today's moving time, each compared with the same day last week, the activity menu, then distance this week and this month." width="724" height="1573" loading="lazy">
+        <img class="shot-dark" src="{{ '/assets/images/distance/summary-dark.png' | relative_url }}" alt="The Summary screen, showing today's steps against the target and today's moving time, each compared with the same day last week, the activity menu, then distance this week and this month." width="724" height="1573" loading="lazy">
         <figcaption>Summary: today's steps and moving time, and this week and month against the last.</figcaption>
       </figure>
       <figure>
-        <img src="{{ '/assets/images/distance/time.png' | relative_url }}" alt="The Trends screen, showing a bar chart of moving time each week, split into walks and runs, with the average and best week." width="724" height="1573" loading="lazy">
+        <img class="shot-light" src="{{ '/assets/images/distance/trends.png' | relative_url }}" alt="The Trends screen, showing a bar chart of distance each month, with walks, runs, rides and swims stacked, and the average and best month." width="724" height="1573" loading="lazy">
+        <img class="shot-dark" src="{{ '/assets/images/distance/trends-dark.png' | relative_url }}" alt="The Trends screen, showing a bar chart of distance each month, with walks, runs, rides and swims stacked, and the average and best month." width="724" height="1573" loading="lazy">
         <figcaption>Trends: distance, moving time and steps over time.</figcaption>
       </figure>
       <figure>
-        <img src="{{ '/assets/images/distance/compare.png' | relative_url }}" alt="The Compare screen, showing this month's distance against last month's, day by day." width="724" height="1573" loading="lazy">
+        <img class="shot-light" src="{{ '/assets/images/distance/compare.png' | relative_url }}" alt="The Compare screen, showing this month's distance against last month's, day by day." width="724" height="1573" loading="lazy">
+        <img class="shot-dark" src="{{ '/assets/images/distance/compare-dark.png' | relative_url }}" alt="The Compare screen, showing this month's distance against last month's, day by day." width="724" height="1573" loading="lazy">
         <figcaption>Compare: any two periods, day by day.</figcaption>
       </figure>
     </div>
@@ -40,11 +44,11 @@ excerpt: D!stance shows how far you have walked and run, and your steps, so you 
 
       <h2>Help</h2>
       <h3>My workouts aren't showing</h3>
-      <p>D!stance shows walking and running workouts saved in Apple Health, from Apple Watch, iPhone or another app. Check that it can read them in the Settings app, under Health › Data Access &amp; Devices › D!stance, and that Workouts, Walking + Running Distance and Steps are all turned on.</p>
+      <p>D!stance shows workouts saved in Apple Health, from Apple Watch, iPhone or another app, for the activities switched on in its Settings. Check that it can read them in the Settings app, under Health › Data Access &amp; Devices › D!stance, and that Workouts, Steps and the distance for each activity you use (Walking + Running, Cycling, Swimming or Wheelchair) are all turned on.</p>
       <h3>A widget says "Unlock your iPhone to update"</h3>
       <p>Apple Health can't be read while your iPhone is locked. Widgets show the last numbers D!stance saved, and if there aren't any yet they ask you to unlock. Opening the app once fills them in.</p>
       <h3>Why don't my steps add to my distance?</h3>
-      <p>Steps are counted all day, including walking around the house, so D!stance keeps them separate. Distance only comes from walks and runs you record as workouts.</p>
+      <p>Steps are counted all day, including walking around the house, so D!stance keeps them separate. Distance only comes from workouts you record, such as walks, runs and rides.</p>
       <h3>Can I change my step target or when my week starts?</h3>
       <p>Yes. Open D!stance, go to Settings, and change the daily step target, the distance unit or the day your week starts on.</p>
 
