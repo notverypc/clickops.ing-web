@@ -16,7 +16,7 @@ It's been a couple of weeks since [D!stance](/distancetracker/) went live on the
     <span class="bento-kicker">New in 1.5</span>
     <h3>D!stance for Apple Watch</h3>
     <p>Today, this week and this month on your wrist, against the last ones, with complications for your watch face.</p>
-    <!-- TODO: watch face screenshot -->
+    <img class="watch" src="{{ '/assets/images/distance/watch-face.jpg' | relative_url }}" alt="A watch face with D!stance complications: gauges for steps today, walks this week and month and runs this week and month, and a chart of walks this week, 2.2 km more than last week." width="410" height="502" loading="lazy">
   </div>
   <div class="bento-tile wide">
     <span class="bento-kicker">1.4</span>
@@ -67,6 +67,23 @@ I check my watch far more than my phone, so a watch app was the obvious next ste
 
 The watch can only read about a week of Health data itself, so the iPhone sends it a small summary of older days. That's the only place your data goes, straight from your phone to your watch.
 
-<!-- TODO: watch screenshots: the Today page, the week and month page, and a watch face with the complications. -->
+<div class="screenshots watch">
+  <figure>
+    <img src="{{ '/assets/images/distance/watch-all.jpg' | relative_url }}" alt="The watch app with All chosen: 14 km this week, 5.2 km more than last week, and 40.1 km this month, 25.1 km less." width="410" height="502" loading="lazy">
+    <figcaption>All activities</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/images/distance/watch-walks.jpg' | relative_url }}" alt="The watch app with Walks chosen: 5.9 km this week, 2.2 km more than last week, and 15 km this month, 3.5 km less." width="410" height="502" loading="lazy">
+    <figcaption>Walks</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/images/distance/watch-runs.jpg' | relative_url }}" alt="The watch app with Runs chosen: 8 km this week, 3 km more than last week, and 25.1 km this month, 21.6 km less." width="410" height="502" loading="lazy">
+    <figcaption>Runs</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/images/distance/watch-steps.jpg' | relative_url }}" alt="The watch app with Steps chosen: 23,675 steps this week, 6,250 more than last week, and 83,428 this month." width="410" height="502" loading="lazy">
+    <figcaption>Steps</figcaption>
+  </figure>
+</div>
 
 1.5 is on the [App Store](https://apps.apple.com/app/id6835134966) now. Update D!stance on your iPhone and it'll install on your watch, or add it from the Watch app on your iPhone. Then add the complications to your watch face.
