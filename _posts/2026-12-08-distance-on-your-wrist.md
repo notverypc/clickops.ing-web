@@ -16,7 +16,7 @@ It's been a couple of weeks since [D!stance](/distancetracker/) went live on the
     <span class="bento-kicker">New in 1.5</span>
     <h3>D!stance for Apple Watch</h3>
     <p>Today, this week and this month on your wrist, against the last ones, with complications for your watch face.</p>
-    <img class="watch" src="{{ '/assets/images/distance/watch-face.jpg' | relative_url }}" alt="A watch face with D!stance complications: gauges for steps today, walks this week and month and runs this week and month, and a chart of walks this week, 2.2 km more than last week." width="410" height="502" loading="lazy">
+    <img class="watch" src="{{ '/assets/images/distance/watch-face.jpg' | relative_url }}" alt="A watch face with D!stance complications: gauges for steps today (15.2k), walks this week and month and runs this week and month, and a chart of walks this week, 2.2 km more than last week." width="410" height="502" loading="lazy">
   </div>
   <div class="bento-tile wide">
     <span class="bento-kicker">1.4</span>
@@ -81,7 +81,7 @@ The watch can only read about a week of Health data itself, so the iPhone sends 
     <figcaption>Runs</figcaption>
   </figure>
   <figure>
-    <img src="{{ '/assets/images/distance/watch-steps.jpg' | relative_url }}" alt="The watch app with Steps chosen: 23,675 steps this week, 6,250 more than last week, and 83,428 this month." width="410" height="502" loading="lazy">
+    <img src="{{ '/assets/images/distance/watch-steps.jpg' | relative_url }}" alt="The watch app with Steps chosen: 23,675 steps this week, 6.1k more than last week, and 83,428 this month, 23k fewer." width="410" height="502" loading="lazy">
     <figcaption>Steps</figcaption>
   </figure>
 </div>
