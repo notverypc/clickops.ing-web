@@ -15,7 +15,7 @@ It's been a couple of weeks since [D!stance](/distancetracker/) went live on the
   <div class="bento-tile feature wide tall">
     <span class="bento-kicker">New in 1.5</span>
     <h3>D!stance for Apple Watch</h3>
-    <p>Today, this week and this month on your wrist, against the last ones, with complications for your watch face.</p>
+    <p>Today, this week and this month, compared with last time, plus complications for your watch face.</p>
     <img class="watch" src="{{ '/assets/images/distance/watch-face.jpg' | relative_url }}" alt="A watch face with D!stance complications: gauges for steps today (15.2k), walks this week and month and runs this week and month, and a chart of walks this week, 2.2 km more than last week." width="410" height="502" loading="lazy">
   </div>
   <div class="bento-tile wide">
@@ -59,13 +59,13 @@ It's been a couple of weeks since [D!stance](/distancetracker/) went live on the
 
 ## New in 1.5: D!stance for Apple Watch
 
-I check my watch far more than my phone, so a watch app was the obvious next step. As before, I started with sketches and worked them through with Claude.
+I check my watch far more than my phone, so a watch app was the obvious next step. [As before](/distance-app/), I started with sketches and worked them through with Claude.
 
 - **Today** shows your distance or steps on a gauge, with how you're doing against the same day last week.
 - **This week and this month** compare against last week and last month, up to the same point.
 - **Complications** put it on your watch face: a steps gauge, a Distance gauge for any activity you've switched on, and charts that show your day, week or month building up against the last one.
 
-The watch can only read about a week of Health data itself, so the iPhone sends it a small summary of older days. That's the only place your data goes, straight from your phone to your watch.
+The watch can only read about a week of Health data itself, so your iPhone sends it your workouts and steps from further back. They go straight from your phone to your watch, and nowhere else.
 
 <div class="screenshots watch">
   <figure>
