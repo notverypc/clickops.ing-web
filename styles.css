@@ -508,7 +508,8 @@ html.dark .bento-tile img.shot-dark {
 .bento-chips span {
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  color: white;
+  /* Black, not white: it reads on every activity colour (4.7:1 or more). */
+  color: black;
   font-size: 0.8rem;
   font-weight: 600;
 }
