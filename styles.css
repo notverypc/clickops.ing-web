@@ -408,3 +408,151 @@ html.dark .screenshots img.shot-dark {
   width: 96px;
   height: 96px;
 }
+
+/* A grid of feature tiles of different sizes, for app posts. */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(270px, auto);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.bento-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bento-tile.wide {
+  grid-column: span 2;
+}
+
+.bento-tile.tall {
+  grid-row: span 2;
+}
+
+.bento-tile.feature {
+  background: #000;
+  color: #f8fafc;
+  border-color: transparent;
+}
+
+.bento-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.bento-tile.feature .bento-kicker {
+  color: #9085e9;
+}
+
+.bento-tile h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.bento-tile p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.bento-tile.feature p {
+  color: #cbd5e1;
+}
+
+/* A screenshot cropped to fill what's left of the tile. It takes no room of its own, so the
+   text sets the tile's height; set object-position on the image to choose the part shown. */
+.bento-tile img {
+  margin: 0.75rem -1.25rem -1.25rem;
+  width: calc(100% + 2.5rem);
+  max-width: none;
+  flex: 1 1 0;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.bento-tile img.shot-dark {
+  display: none;
+}
+
+html.dark .bento-tile img.shot-light {
+  display: none;
+}
+
+html.dark .bento-tile img.shot-dark {
+  display: block;
+}
+
+.bento-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.bento-chips span {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  /* Black, not white: it reads on every activity colour (4.7:1 or more). */
+  color: black;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento-tile.wide {
+    grid-column: auto;
+  }
+}
+
+/* A watch screenshot in a bento tile: shown whole, with the watch's rounded corners, not cropped. */
+.bento-tile img.watch {
+  margin: auto auto 0;
+  padding-top: 1rem;
+  width: auto;
+  max-width: 100%;
+  max-height: 340px;
+  flex: 0 1 auto;
+  object-fit: contain;
+}
+
+.screenshots.watch {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.screenshots.watch img {
+  border-radius: 18px;
+  border-color: transparent;
+  background: black;
+}
+
+@media (max-width: 560px) {
+  .screenshots.watch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
