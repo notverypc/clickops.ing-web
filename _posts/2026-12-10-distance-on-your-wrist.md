@@ -2,7 +2,7 @@
 title: D!stance on Your Wrist
 subtitle: What's changed since 1.0, and the Apple Watch app in 1.5.
 author: Ben
-date: 2026-12-08
+date: 2026-12-10
 category: Apps
 excerpt: Moving time, more activities and maps have all arrived since D!stance launched, and now there's an Apple Watch app.
 ---
