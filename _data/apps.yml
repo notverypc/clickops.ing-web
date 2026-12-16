@@ -11,3 +11,11 @@
   testflight_url:
   app_store_url: https://apps.apple.com/app/id6835134966
   privacy_url: /distancetracker/privacy/
+- name: Feeeds!
+  url: /feeeds/
+  tagline: An RSS reader for iPhone, iPad and Apple Watch, synced with Birchfeed.
+  icon: /assets/images/feeeds/icon.png
+  platforms: [iPhone, iPad, Apple Watch]
+  status: Beta
+  testflight_url:
+  app_store_url:
