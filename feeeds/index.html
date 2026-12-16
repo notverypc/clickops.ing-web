@@ -1,0 +1,49 @@
+---
+layout: default
+title: Feeeds!
+permalink: /feeeds/
+excerpt: Feeeds! is an RSS reader for iPhone, iPad and Apple Watch that syncs with Birchfeed, with widgets, Full Text, newsletters, YouTube cards and Quick Reads.
+---
+{% assign app = site.data.apps | where: "url", page.url | first %}
+<div class="container post-page">
+  <article class="post-detail">
+    <header class="post-header app-header">
+      <img class="app-icon app-icon-large" src="{{ '/assets/images/feeeds/icon.png' | relative_url }}" alt="Feeeds! app icon" width="96" height="96" />
+      <h1>Feeeds!</h1>
+      {% if app.status %}<div class="post-meta"><span class="post-category">{{ app.status }}</span></div>{% endif %}
+      <p class="post-subtitle">An RSS reader for iPhone, iPad and Apple Watch, synced with Birchfeed.</p>
+      {% if app.status == "Beta" and app.testflight_url %}<p><a href="{{ app.testflight_url }}">Join the beta</a> on TestFlight.</p>{% endif %}
+      {% if app.status == "Available" and app.app_store_url %}<p><a href="{{ app.app_store_url }}">Get it on the App Store</a>.</p>{% endif %}
+    </header>
+    <section class="post-content">
+      <p>Feeeds! is my own RSS reader. It syncs your feeds, folders, read and starred articles with <a href="https://birchtree.productions/apps/birchfeed/">Birchfeed</a>, so it picks up where your other devices left off, and it works offline too.</p>
+      <p>One switch covers unread: turn it on and read articles, and folders with nothing new, drop out of every list. Mark All asks before it marks anything, unless you'd rather it didn't.</p>
+      <p>Each folder, feed or article can show the way that suits it: Full Text fetches the whole story instead of the teaser, newsletters get their own layout with images you can block, and YouTube videos become cards you can play.</p>
+      <p>Read in Atkinson Hyperlegible or OpenDyslexic, at 80 to 160% text size, in light or dark, or following iOS.</p>
+      <p>Save articles to Quick Reads with one tap, subscribe to a site from Safari's share sheet, and on iPad use keyboard shortcuts that match Birchfeed's web reader.</p>
+      <p>A Home Screen widget shows your newest unread, a tap from reading. The app icon can show a badge, kept fresh in the background, and the Apple Watch app lets you triage on your wrist, with complications for your watch face.</p>
+    </section>
+    <div class="screenshots">
+      <figure>
+        <img class="shot-light" src="{{ '/assets/images/feeeds/folders.png' | relative_url }}" alt="The Feeeds! sidebar, with All Articles, Today, Starred and Search and their unread counts, then folders for Local, Newsletters, Social, Tech and Videos, with Tech open to show its feeds." width="724" height="1574" loading="lazy">
+        <img class="shot-dark" src="{{ '/assets/images/feeeds/folders-dark.png' | relative_url }}" alt="The Feeeds! sidebar, with All Articles, Today, Starred and Search and their unread counts, then folders for Local, Newsletters, Social, Tech and Videos, with Tech open to show its feeds." width="724" height="1574" loading="lazy">
+        <figcaption>Your folders and feeds, with unread counts.</figcaption>
+      </figure>
+      <figure>
+        <img class="shot-light" src="{{ '/assets/images/feeeds/list.png' | relative_url }}" alt="A list of unread articles, each with its feed, how long ago it was published, its title and the start of its text. One is starred." width="724" height="1574" loading="lazy">
+        <img class="shot-dark" src="{{ '/assets/images/feeeds/list-dark.png' | relative_url }}" alt="A list of unread articles, each with its feed, how long ago it was published, its title and the start of its text. One is starred." width="724" height="1574" loading="lazy">
+        <figcaption>Articles, newest first, or grouped by feed.</figcaption>
+      </figure>
+      <figure>
+        <img class="shot-light" src="{{ '/assets/images/feeeds/reader.png' | relative_url }}" alt="An article open in the reader, with its title, feed, author and date, and buttons along the bottom to move between articles, mark unread, star, save to Quick Reads and open the page." width="724" height="1574" loading="lazy">
+        <img class="shot-dark" src="{{ '/assets/images/feeeds/reader-dark.png' | relative_url }}" alt="An article open in the reader, with its title, feed, author and date, and buttons along the bottom to move between articles, mark unread, star, save to Quick Reads and open the page." width="724" height="1574" loading="lazy">
+        <figcaption>The reader, in light or dark.</figcaption>
+      </figure>
+    </div>
+    <div class="post-actions">
+      {% if app.status == "Beta" and app.testflight_url %}<a class="button" href="{{ app.testflight_url }}">Join the beta</a>{% endif %}
+      {% if app.status == "Available" and app.app_store_url %}<a class="button" href="{{ app.app_store_url }}">Get it on the App Store</a>{% endif %}
+      <a class="button button-secondary" href="{{ '/apps/' | relative_url }}">← All apps</a>
+    </div>
+  </article>
+</div>
