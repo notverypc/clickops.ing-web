@@ -1,0 +1,52 @@
+---
+layout: default
+title: Dr!nk
+permalink: /drink/
+excerpt: Dr!nk reminds you to drink during the day, about every two hours, and learns when you usually reach for a drink. Log one with a tap on your iPhone, your Apple Watch or the reminder itself.
+---
+{% assign app = site.data.apps | where: "url", page.url | first %}
+<div class="container post-page">
+  <article class="post-detail">
+    <header class="post-header app-header">
+      <img class="app-icon app-icon-large" src="{{ '/assets/images/drink/icon.png' | relative_url }}" alt="Dr!nk app icon: a smiling water drop" width="96" height="96" />
+      <h1>Dr!nk</h1>
+      {% if app.status %}<div class="post-meta"><span class="post-category">{{ app.status }}</span></div>{% endif %}
+      <p class="post-subtitle">Gentle reminders to drink, on your iPhone and Apple Watch.</p>
+      {% if app.status == "Beta" and app.testflight_url %}<p><a href="{{ app.testflight_url }}">Join the beta</a> on TestFlight.</p>{% endif %}
+      {% if app.status == "Available" and app.app_store_url %}<p><a href="{{ app.app_store_url }}">Free on the App Store</a> for iPhone and Apple Watch.</p>{% endif %}
+    </header>
+    <section class="post-content">
+      <p>Dr!nk reminds you to drink during the day. A smiling drop fills up as you go, towards a daily target you choose.</p>
+      <p>You set the hours you want reminders for, one time frame for weekdays and another for weekends, and Dr!nk sends about one every two hours in between. After a few weeks it learns when you usually have a drink, and moves the reminders to the times you tend to go without.</p>
+      <p>Log a drink with a tap: on the iPhone's drinks row, on your Apple Watch, or with the buttons on a reminder. Having a drink moves the next reminder back if it was due soon. Reminders don't stop when you reach your target, because a hot day or a workout can mean you need more.</p>
+      <p>Water, coffee and tea are there to start with, and you can add your own drinks with their own sizes and icons, and choose which ones get a button on reminders.</p>
+      <p>On Apple Watch, Dr!nk shows today's progress and a row for each drink, and a watch face complication shows how full your drop is.</p>
+    </section>
+    <section class="post-content">
+      <h2>Your data stays with you</h2>
+      <p>Dr!nk keeps everything on your iPhone and Apple Watch. It doesn't use the internet or Apple Health, and there are no accounts, no tracking and no ads. Read the <a href="{{ '/drink/privacy/' | relative_url }}">privacy policy</a>.</p>
+
+      <h2>Help</h2>
+      <h3>I'm not getting reminders</h3>
+      <p>Check that reminders are on in Dr!nk's Settings. If you chose "Maybe later" when Dr!nk asked about notifications, tap Turn on notifications in its Settings. You can also check the Settings app, under Apps › Dr!nk › Notifications. Reminders only come during the hours you set for that day.</p>
+      <h3>My watch doesn't show the drinks I logged on my iPhone</h3>
+      <p>Open the Watch app on your iPhone, go to My Watch › Apps and check that Dr!nk is installed, not just listed under Available Apps. Then open Dr!nk on your iPhone, followed by Dr!nk on your watch.</p>
+      <h3>My watch says "Open Dr!nk on your iPhone"</h3>
+      <p>Your target and drinks are set on your iPhone. Open Dr!nk there and finish the setup, and the watch shows your drinks straight away.</p>
+      <h3>The complication shows an old amount</h3>
+      <p>watchOS only lets complications update every so often, so it can be up to half an hour behind. Opening Dr!nk on your watch updates it straight away. If it still doesn't change after reinstalling the app, remove the complication from your watch face and add it again.</p>
+      <h3>I logged a drink by mistake</h3>
+      <p>Press and hold the drink, on your iPhone or your watch, to remove the last one you logged.</p>
+
+      <h2>Contact</h2>
+      <p>Dr!nk is made by Ben.</p>
+      <p>For help or feedback, you can reach me via email. It helps to include the version and build numbers, shown at the bottom of Dr!nk's Settings:<br><a href="mailto:support@clickops.ing">support@clickops.ing</a></p>
+    </section>
+    <div class="post-actions">
+      {% if app.status == "Beta" and app.testflight_url %}<a class="button" href="{{ app.testflight_url }}">Join the beta</a>{% endif %}
+      {% if app.status == "Available" and app.app_store_url %}<a class="button" href="{{ app.app_store_url }}">Get it on the App Store</a>{% endif %}
+      <a class="button button-secondary" href="{{ '/apps/' | relative_url }}">← All apps</a>
+      <a class="button button-secondary" href="{{ '/drink/privacy/' | relative_url }}">Privacy policy</a>
+    </div>
+  </article>
+</div>
