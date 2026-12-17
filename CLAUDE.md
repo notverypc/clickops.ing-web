@@ -11,6 +11,12 @@ Ben's blog and app site: Jekyll on GitHub Pages (`notverypc/clickops.ing-web`), 
 
 - `bin/preview` serves the site at http://localhost:4000 with live reload (Homebrew Ruby 3.3, as GitHub Pages uses).
 - A build check (`.github/workflows/build-check.yml`) runs on every PR.
+- To preview a PR: `gh pr checkout <n>`, then `bench run bin/preview` so it runs in a Workbench tab Ben can see. To stop it, kill the `jekyll serve` process listening on port 4000 (`lsof -ti tcp:4000 -sTCP:LISTEN`); Workbench can't stop those tabs.
+
+## Pull requests
+
+- Every change goes on a branch and in through a PR. Ben merges, or asks Claude to: use merge commits, `gh pr merge <n> --merge --delete-branch`, after the build check passes.
+- Before pushing more to a PR branch, check the PR is still open (`gh pr view <n> --json state`). #38 was merged before a later commit was pushed, and that commit needed its own PR (#39).
 
 ## Layout
 
@@ -34,8 +40,8 @@ Feeeds! is the display name (three e's and a "!"); the project, repo and bundle 
 
 1. Icon: 256 × 256 PNG at `assets/images/<app>/icon.png`, shrunk from the app's 1024 `AppIcon.png` with `sips -Z 256`.
 2. `_data/apps.yml` entry: `name`, `url`, `tagline`, `icon`, `platforms`, `status` (`Beta` | `Coming soon` | `Available`), `testflight_url` (shown only in Beta), `app_store_url` (shown only when Available), optional `privacy_url`.
-3. Page: copy `feeeds/index.html` (simplest) or `distancetracker/index.html` (with Help, Contact, Privacy). It finds its entry with `site.data.apps | where: "url", page.url`, so the status tag and buttons follow `apps.yml`.
-4. An App Store app needs a privacy policy that says exactly what the app reads, stores and sends; update it whenever that changes.
+3. Page: copy `feeeds/index.html` (simplest) or `drink/index.html` (the fullest: Help, Contact, Privacy, iPhone and watch screenshots). It finds its entry with `site.data.apps | where: "url", page.url`, so the status tag and buttons follow `apps.yml`.
+4. An App Store app needs a privacy policy that says exactly what the app reads, stores and sends; update it whenever that changes. Keep it plain and factual, with no jokes ("…including ours, which does not exist" was taken out of Dr!nk's).
 
 ## Posts
 
@@ -47,7 +53,8 @@ Feeeds! is the display name (three e's and a "!"); the project, repo and bundle 
 ## Screenshots
 
 - Light and dark copies in `<div class="screenshots">`: each `<figure>` has `img.shot-light`, `img.shot-dark` (same alt text) and a `figcaption`; the site shows the one matching its theme. Watch shots: `screenshots watch`. Feature grids: the `bento` classes (see the D!stance on Your Wrist post).
-- iPhone shots are 724 px wide (about 724 × 1574): `sips -Z 1574`.
+- iPhone shots are 724 px wide (about 724 × 1574): `sips -Z 1574`. Watch shots are 412 × 502.
+- Show 9:41 on every shot, watch included (Dr!nk's watch shots show 15:27), and keep version and build numbers out of them, as they go out of date.
 - Feeeds! shots come from its showcase demo (`FEEDS_DEMO=1 FEEDS_DEMO_SHOWCASE=1`, made-up feeds) and the `ShowcaseScreenshots` UI test; see the Feeds repo's CLAUDE.md. Run it once light and once dark (`xcrun simctl ui <udid> appearance dark`) with `-parallel-testing-enabled NO`, or it runs on a cloned simulator that ignores the appearance. Set `xcrun simctl status_bar <udid> override --time 9:41` first.
 - `simctl openurl` with an app's own link shows an "Open in …?" alert, so drive screenshots with a UI test, not links.
 
