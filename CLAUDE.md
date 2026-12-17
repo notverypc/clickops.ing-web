@@ -25,6 +25,7 @@ Ben's blog and app site: Jekyll on GitHub Pages (`notverypc/clickops.ing-web`), 
 | App | Status | Page | Notes |
 | --- | --- | --- | --- |
 | D!stance | Available on the App Store | `/distancetracker/` | Privacy policy, Help and Contact. App repo `~/SideHustle/DistanceTracker`. |
+| Dr!nk | Beta, no TestFlight link yet | `/drink/` | Privacy policy, Help and Contact; screenshots to come. App repo `~/SideHustle/drink-app`. Display name has a "!"; the page is `/drink/`. |
 | Feeeds! | Beta, no TestFlight link yet | `/feeeds/` | Just for Ben for now: no privacy page, help or contact. App repo `~/SideHustle/Feeds`. |
 
 Feeeds! is the display name (three e's and a "!"); the project, repo and bundle ID (`ing.clickops.Feeds`) are "Feeds". When it gets a public TestFlight link, set `testflight_url` and the "Join the beta" buttons appear.

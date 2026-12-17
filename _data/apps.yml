@@ -19,3 +19,12 @@
   status: Beta
   testflight_url:
   app_store_url:
+- name: Dr!nk
+  url: /drink/
+  tagline: Gentle reminders to drink, on your iPhone and Apple Watch, that learn when you usually have one.
+  icon: /assets/images/drink/icon.png
+  platforms: [iPhone, Apple Watch]
+  status: Beta
+  testflight_url:
+  app_store_url:
+  privacy_url: /drink/privacy/
