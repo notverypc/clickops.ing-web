@@ -2,22 +2,23 @@
 layout: default
 title: D!stance
 permalink: /distancetracker/
-excerpt: D!stance shows how far you have walked, run, cycled or swum, and your steps, so you can compare your week, month and year. It only reads what is saved in Apple Health.
+excerpt: D!stance, for iPhone and Apple Watch, shows how far you have walked, run, cycled or swum, and your steps, so you can compare your week, month and year. It only reads what is saved in Apple Health.
 ---
 {% assign app = site.data.apps | where: "url", page.url | first %}
 <div class="container post-page">
   <article class="post-detail">
     <header class="post-header app-header">
-      <img class="app-icon app-icon-large" src="{{ '/assets/images/distance/icon.png' | relative_url }}" alt="D!stance app icon" width="96" height="96" />
+      <img class="app-icon app-icon-large" src="{{ app.icon | relative_url }}" alt="D!stance app icon" width="96" height="96" />
       <h1>D!stance</h1>
       {% if app.status %}<div class="post-meta"><span class="post-category">{{ app.status }}</span></div>{% endif %}
       <p class="post-subtitle">Your walks, runs, rides, swims and steps, compared with last week, month and year.</p>
-      {% if app.status == "Available" and app.app_store_url %}<p><a href="{{ app.app_store_url }}">Free on the App Store</a> for iPhone.</p>{% endif %}
+      {% if app.status == "Available" and app.app_store_url %}<p><a href="{{ app.app_store_url }}">Free on the App Store</a> for iPhone and Apple Watch.</p>{% endif %}
     </header>
     <section class="post-content">
-      <p>D!stance is a simple iPhone app that shows how far you walk, run, cycle or swim. You can see how far you've gone this week, this month and this year, and how that compares with the same point in the week, month and year before.</p>
+      <p>D!stance is a simple iPhone and Apple Watch app that shows how far you walk, run, cycle or swim. You can see how far you've gone this week, this month and this year, and how that compares with the same point in the week, month and year before.</p>
       <p>It counts your steps too, against a daily target you choose. Choose Steps from the menu on Summary or Compare: today is compared with the same day last week at the same time, and your week, month and year with the same point last time. Steps are kept separate and never add to your distance.</p>
       <p>It shows how long you've spent walking and running too, as moving time that leaves out any pauses, compared in the same way.</p>
+      <p>On Apple Watch, D!stance shows today, this week and this month against last time, and complications put your steps and distance on your watch face.</p>
       <p>Walks and runs are counted to start with. In Settings you can also switch on hiking, wheelchair, cycling and swimming (pool and open water), and choose which activity to show on each screen and widget.</p>
       <p>Switch on maps in Settings to see where your workouts went: each workout's route, all your routes for the week, month or year on one map, and the areas you go to most.</p>
       <p>Widgets put your distance, moving time, a year of activity and today's steps on your Home Screen, so you can check how you're doing without opening the app.</p>
@@ -56,7 +57,7 @@ excerpt: D!stance shows how far you have walked, run, cycled or swum, and your s
     </div>
     <section class="post-content">
       <h2>Your data stays with you</h2>
-      <p>D!stance only reads what is already saved in Apple Health. It never writes to Apple Health, and nothing leaves your iPhone. There are no accounts, no tracking and no ads.</p>
+      <p>D!stance only reads what is already saved in Apple Health. It never writes to Apple Health, and nothing leaves your iPhone except to your own paired Apple Watch. There are no accounts, no tracking and no ads.</p>
 
       <h2>Help</h2>
       <h3>My workouts aren't showing</h3>
@@ -79,7 +80,7 @@ excerpt: D!stance shows how far you have walked, run, cycled or swum, and your s
     <div class="post-actions">
       {% if app.status == "Available" and app.app_store_url %}<a class="button" href="{{ app.app_store_url }}">Get it on the App Store</a>{% endif %}
       <a class="button button-secondary" href="{{ '/apps/' | relative_url }}">← All apps</a>
-      <a class="button button-secondary" href="{{ '/distancetracker/privacy/' | relative_url }}">Privacy policy</a>
+      <a class="button button-secondary" href="{{ app.privacy_url | relative_url }}">Privacy policy</a>
     </div>
   </article>
 </div>

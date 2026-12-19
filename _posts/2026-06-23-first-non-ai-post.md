@@ -9,4 +9,4 @@ excerpt: A simple "Hello World" post, and a project to help me understand vibe c
 
 Just a simple "Hello World" post.
 
-This is just a project to help me understand vibe coding
+This is just a project to help me understand vibe coding.

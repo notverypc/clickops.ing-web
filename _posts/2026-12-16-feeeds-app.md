@@ -27,7 +27,7 @@ My RSS feeds are full of:
 
 And of course loads and loads of blogs.
 
-Over the years, I've used loads of RSS apps, sometimes 2 or 3 at a time 🤦‍♂️ Each one was (and is) an awesome app, but I thought... why not build my own?
+I've also used loads of RSS apps, sometimes 2 or 3 at a time 🤦‍♂️ Each one was (and is) an awesome app, but I thought... why not build my own?
 
 Please welcome [Feeeds!](/feeeds/)
 

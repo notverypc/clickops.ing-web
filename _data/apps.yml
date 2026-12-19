@@ -6,7 +6,7 @@
   url: /distancetracker/
   tagline: Your walking, running, cycling and swimming distances, compared with last week, month and year.
   icon: /assets/images/distance/icon.png
-  platforms: [iPhone]
+  platforms: [iPhone, Apple Watch]
   status: Available
   testflight_url:
   app_store_url: https://apps.apple.com/app/id6835134966
