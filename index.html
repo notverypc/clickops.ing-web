@@ -1,26 +1,74 @@
 ---
 layout: default
+home: true
 ---
-<section class="hero container">
-  <h1>{{ site.title }}</h1>
-  <p class="lead">{{ site.description }}</p>
-</section>
+{% assign featured = site.posts | where_exp: "post", "post.home_image" | first %}
+<div class="container home-grid">
+  <section class="tile tile-hero wide">
+    <div class="tile-nav">{% include nav.html %}</div>
+    <div>
+      <h1>Hi, I’m Ben.</h1>
+      <p>This is my little corner of the internets, for the apps I make, what I learn along the way, and other stuffs.</p>
+    </div>
+  </section>
 
-<section class="container latest-posts" id="latest-posts">
-  <div class="section-heading">
-    <h2>Latest posts</h2>
+  <div class="tile tile-logo">
+    <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="clickops.ing logo: a cursor clicking a gear above the word OPS" width="300" height="360">
   </div>
-  <div class="posts-grid">
-    {% for post in site.posts %}
-    <article class="post-card">
-      <div class="post-meta">
-        {% if post.category %}<span class="post-category">{{ post.category }}</span>{% endif %}
-        <span>{{ post.date | date: "%-d %B %Y" }}</span>
+
+  {% for app in site.data.apps %}
+  {% assign size = app.tile | default: "square" %}
+  <a class="tile app-colour tile-app {{ size }}" style="{% include app-tile-style.html app=app %}" href="{{ app.url | relative_url }}">
+    {% if size == "square" %}
+    <img class="tile-art" src="{{ app.art | default: app.icon | relative_url }}" alt="" width="240" height="240">
+    <div class="tile-row">
+      <h2>{{ app.name | escape }}</h2>
+      {% include app-status.html app=app %}
+    </div>
+    {% else %}
+    <div class="tile-text">
+      <div class="tile-row">
+        <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="60" height="60">
+        {% if size == "tall" %}{% include app-status.html app=app %}{% endif %}
       </div>
-      <h3>{{ post.title | escape }}</h3>
-      <p>{{ post.excerpt | strip_html | normalize_whitespace }}</p>
-      <a class="button" href="{{ post.url | relative_url }}">Read more</a>
-    </article>
-    {% endfor %}
-  </div>
-</section>
+      <h2>{{ app.name | escape }}</h2>
+      <p>{{ app.blurb | default: app.tagline | escape }}</p>
+      {% if size == "wide" %}<div>{% include app-status.html app=app %}</div>{% endif %}
+    </div>
+    {% include app-phone.html app=app %}
+    {% endif %}
+  </a>
+  {% endfor %}
+
+  {% if featured %}
+  <a class="tile tile-featured wide" href="{{ featured.url | relative_url }}">
+    <div class="tile-text">
+      <p class="tile-date">{{ featured.date | date: "%-d %B %Y" }}</p>
+      <h2>{{ featured.home_title | default: featured.title | escape }}</h2>
+      <p>{{ featured.excerpt | strip_html | normalize_whitespace }}</p>
+    </div>
+    <div class="tile-shot"><img src="{{ featured.home_image | relative_url }}" alt="{{ featured.home_image_alt | escape }}" loading="lazy"></div>
+  </a>
+  {% endif %}
+
+  <section class="tile tile-posts {% if featured %}wide{% else %}full{% endif %}" id="latest-posts">
+    <h2>{% if featured %}More posts{% else %}Posts{% endif %}</h2>
+    <ul>
+      {% for post in site.posts %}{% unless post.url == featured.url %}
+      <li><a href="{{ post.url | relative_url }}"><span>{{ post.home_title | default: post.title | escape }}</span><time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%-d %b" }}</time></a></li>
+      {% endunless %}{% endfor %}
+    </ul>
+  </section>
+
+  <section class="tile tile-hi full">
+    <div>
+      <h2>Come and say hi</h2>
+      <p>I’m notverypc on the MacAdmins Slack.</p>
+    </div>
+    <div class="tile-links">
+      <a href="https://github.com/notverypc">GitHub</a>
+      <a href="https://www.linkedin.com/in/ben-reilly-b4458bb4/">LinkedIn</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </div>
+  </section>
+</div>

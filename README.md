@@ -29,6 +29,9 @@ It uses the same Jekyll version as GitHub Pages. The first run installs what it 
 - `_layouts/`: the page templates
 - `_config.yml`: site title and description
 - `index.html`: the homepage
+- `_data/apps.yml`: the apps, and their tile colours and pictures
+- `_includes/`: pieces shared between pages
+- `assets/fonts/`: the site's font and its licence
 - `styles.css`: the styling, including dark and light colours
 - `script.js`: the dark mode toggle
 - `bin/preview`: local preview

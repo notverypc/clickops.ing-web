@@ -1,0 +1,2 @@
+{%- comment -%} An app's tile colours, from _data/apps.yml. Use inside style="". {%- endcomment -%}
+--tile: {{ include.app.colour | default: "#1b6fb3" }}; --tile-dark: {{ include.app.colour_dark | default: include.app.colour | default: "#1b6fb3" }}; --ink: {{ include.app.ink | default: "#ffffff" }}; --card-dark: {{ include.app.card_dark | default: include.app.colour_dark | default: include.app.colour | default: "#1b6fb3" }}; --card-ink-dark: {{ include.app.card_ink_dark | default: include.app.ink | default: "#ffffff" }};

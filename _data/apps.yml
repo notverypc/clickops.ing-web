@@ -1,6 +1,13 @@
 # One entry per app. The Apps page (/apps/) is built from this list.
 # status: Beta | Coming soon | Available
 # testflight_url: optional public TestFlight link, shown while in Beta
+# Home and Apps page tiles:
+#   tile: tall | wide | square (the default), its shape on the homepage
+#   colour, colour_dark (optional) and ink: tile colour, its dark mode version, and the text on it
+#   card_dark, card_ink_dark: the Apps page card and its text in dark mode
+#   blurb: optional shorter tagline for the homepage
+#   screenshot, screenshot_dark, screenshot_alt: the iPhone shot in the tile
+#   art: optional bigger picture for a square tile, on the same background as colour
 # app_store_url: set when the app goes live, shown when status is Available
 - name: D!stance
   url: /distancetracker/
@@ -11,6 +18,15 @@
   testflight_url:
   app_store_url: https://apps.apple.com/app/id6835134966
   privacy_url: /distancetracker/privacy/
+  tile: tall
+  colour: "#f58549"
+  ink: "#241005"
+  card_dark: "#5a2408"
+  card_ink_dark: "#ffd9c2"
+  blurb: Your distances, compared with last week, month and year.
+  screenshot: /assets/images/distance/summary.png
+  screenshot_dark: /assets/images/distance/summary-dark.png
+  screenshot_alt: The D!stance Summary screen, with this week and this month against last time.
 - name: Feeeds!
   url: /feeeds/
   tagline: An RSS reader for iPhone, iPad and Apple Watch, synced with Birchfeed.
@@ -19,6 +35,16 @@
   status: Beta
   testflight_url:
   app_store_url:
+  tile: wide
+  colour: "#1f2862"
+  colour_dark: "#2b3788"
+  ink: "#ffffff"
+  card_dark: "#1a2154"
+  card_ink_dark: "#e3e7ff"
+  blurb: An RSS reader for iPhone, iPad and Apple Watch.
+  screenshot: /assets/images/feeeds/list.png
+  screenshot_dark: /assets/images/feeeds/list-dark.png
+  screenshot_alt: A list of unread articles in Feeeds!
 - name: Dr!nk
   url: /drink/
   tagline: Gentle reminders to drink, on your iPhone and Apple Watch, that learn when you usually have one.
@@ -28,3 +54,12 @@
   testflight_url:
   app_store_url:
   privacy_url: /drink/privacy/
+  tile: square
+  colour: "#8fd3fb"
+  ink: "#0f1f3d"
+  card_dark: "#0f3f63"
+  card_ink_dark: "#d3efff"
+  art: /assets/images/drink/art.png
+  screenshot: /assets/images/drink/main.png
+  screenshot_dark: /assets/images/drink/main-dark.png
+  screenshot_alt: The Dr!nk main screen, with a smiling water drop about two-thirds full.

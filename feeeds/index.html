@@ -7,7 +7,7 @@ excerpt: Feeeds! is an RSS reader for iPhone, iPad and Apple Watch that syncs wi
 {% assign app = site.data.apps | where: "url", page.url | first %}
 <div class="container post-page">
   <article class="post-detail">
-    <header class="post-header app-header">
+    <header class="post-header app-header app-colour" style="{% include app-tile-style.html app=app %}">
       <img class="app-icon app-icon-large" src="{{ '/assets/images/feeeds/icon.png' | relative_url }}" alt="Feeeds! app icon" width="96" height="96" />
       <h1>Feeeds!</h1>
       {% if app.status %}<div class="post-meta"><span class="post-category">{{ app.status }}</span></div>{% endif %}

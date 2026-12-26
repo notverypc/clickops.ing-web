@@ -16,7 +16,8 @@
   <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}" />
   <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}" />
   {% feed_meta %}
-  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}" />
+  <link rel="preload" href="{{ '/assets/fonts/bricolage-grotesque.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
   <script>
     // Runs before first paint so dark mode doesn't flash light.
     (function () {
@@ -30,22 +31,15 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}">
-        <img class="brand-logo" src="{{ '/assets/images/logo-icon.png' | relative_url }}" alt="" width="40" height="40" />
-        <span>{{ site.title }}</span>
-      </a>
-      <nav class="nav-links">
-        <a href="{{ '/' | relative_url }}">Home</a>
-        <a href="{{ '/#latest-posts' | relative_url }}">Posts</a>
-        <a href="{{ '/apps/' | relative_url }}">Apps</a>
-        <a href="{{ '/about/' | relative_url }}">About</a>
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-      </nav>
-      <button class="theme-toggle" id="themeToggle" type="button">Dark mode</button>
-    </div>
+  {% unless page.home %}
+  <header class="container site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-badge"><img src="{{ '/assets/images/logo-icon.png' | relative_url }}" alt="" width="36" height="36" /></span>
+      <span>{{ site.title }}</span>
+    </a>
+    <div class="tile-nav">{% include nav.html %}</div>
   </header>
+  {% endunless %}
 
   <main>
 {{ content }}
