@@ -3,7 +3,7 @@ layout: default
 ---
 <div class="container post-page">
   <article class="post-detail">
-    <header class="post-header">
+    <header class="post-header post-hero">
       {% if page.category %}<span class="post-category">{{ page.category }}</span>{% endif %}
       <h1>{{ page.title | escape }}</h1>
       <p class="post-meta">{% if page.author %}By {{ page.author }} · {% endif %}{{ page.date | date: "%-d %B %Y" }}</p>

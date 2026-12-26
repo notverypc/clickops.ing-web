@@ -7,7 +7,7 @@ excerpt: Dr!nk reminds you to drink during the day, about every two hours, and l
 {% assign app = site.data.apps | where: "url", page.url | first %}
 <div class="container post-page">
   <article class="post-detail">
-    <header class="post-header app-header">
+    <header class="post-header app-header app-colour" style="{% include app-tile-style.html app=app %}">
       <img class="app-icon app-icon-large" src="{{ '/assets/images/drink/icon.png' | relative_url }}" alt="Dr!nk app icon: a smiling water drop" width="96" height="96" />
       <h1>Dr!nk</h1>
       {% if app.status %}<div class="post-meta"><span class="post-category">{{ app.status }}</span></div>{% endif %}

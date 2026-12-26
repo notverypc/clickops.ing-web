@@ -1,0 +1,5 @@
+{%- comment -%} An app's iPhone screenshot in the light and dark copy that matches the theme. {%- endcomment -%}
+{% if include.app.screenshot %}<div class="phone">
+  <img class="shot-light" src="{{ include.app.screenshot | relative_url }}" alt="{{ include.app.screenshot_alt | escape }}" width="724" height="1574" loading="lazy">
+  <img class="shot-dark" src="{{ include.app.screenshot_dark | default: include.app.screenshot | relative_url }}" alt="{{ include.app.screenshot_alt | escape }}" width="724" height="1574" loading="lazy">
+</div>{% endif %}

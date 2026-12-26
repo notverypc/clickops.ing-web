@@ -4,6 +4,8 @@ subtitle: What's changed since 1.0, and the Apple Watch app in 1.5.
 author: Ben
 date: 2026-12-10
 category: Apps
+home_image: /assets/images/distance/watch-face.jpg
+home_image_alt: "An Apple Watch face with D!stance complications: gauges for steps, walks and runs, and a chart of walks this week."
 excerpt: Moving time, more activities and maps have all arrived since D!stance launched, and now there's an Apple Watch app.
 ---
 

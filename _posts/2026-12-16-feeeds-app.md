@@ -4,6 +4,7 @@ subtitle: Why I built my own RSS app.
 author: Ben
 date: 2026-12-16
 category: Apps
+home_title: Why I built my own RSS app
 excerpt: After years of using two or three RSS apps at a time, I built my own. Please welcome Feeeds!
 ---
 

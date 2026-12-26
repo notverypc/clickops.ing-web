@@ -21,6 +21,9 @@ Ben's blog and app site: Jekyll on GitHub Pages (`notverypc/clickops.ing-web`), 
 ## Layout
 
 - `_data/apps.yml`: one entry per app; the Apps page (`apps.html`, `/apps/`) is built from it.
+- `index.html`: the homepage, a grid of coloured tiles. App tiles come from `apps.yml` and posts fill in by themselves. The menu is inside its "Hi, I'm Ben." tile (`home: true` hides the site header).
+- `_includes/`: the menu, and the app tile's colours, status and iPhone.
+- `assets/fonts/`: Bricolage Grotesque, hosted here so visitors' browsers don't contact Google.
 - `<app>/index.html`: each app's page (`distancetracker/`, `feeeds/`); `<app>/privacy.html` for its privacy policy.
 - `_posts/`: blog posts; start from `_templates/post-template.md`.
 - `assets/images/<app>/`: icons and screenshots.
@@ -39,13 +42,14 @@ Feeeds! is the display name (three e's and a "!"); the project, repo and bundle 
 ## Adding an app
 
 1. Icon: 256 × 256 PNG at `assets/images/<app>/icon.png`, shrunk from the app's 1024 `AppIcon.png` with `sips -Z 256`.
-2. `_data/apps.yml` entry: `name`, `url`, `tagline`, `icon`, `platforms`, `status` (`Beta` | `Coming soon` | `Available`), `testflight_url` (shown only in Beta), `app_store_url` (shown only when Available), optional `privacy_url`.
+2. `_data/apps.yml` entry: `name`, `url`, `tagline`, `icon`, `platforms`, `status` (`Beta` | `Coming soon` | `Available`), `testflight_url` (shown only in Beta), `app_store_url` (shown only when Available), optional `privacy_url`. For its tile: `tile` (`tall` | `wide` | `square`), `colour`, optional `colour_dark`, `ink` (text on it, at least 4.5:1), optional `blurb`, `screenshot`, `screenshot_dark`, `screenshot_alt`, and for a square tile optional `art` (a bigger icon, converted to sRGB so its background matches `colour`).
 3. Page: copy `feeeds/index.html` (simplest) or `drink/index.html` (the fullest: Help, Contact, Privacy, iPhone and watch screenshots). It finds its entry with `site.data.apps | where: "url", page.url`, so the status tag and buttons follow `apps.yml`.
 4. An App Store app needs a privacy policy that says exactly what the app reads, stores and sends; update it whenever that changes. Keep it plain and factual, with no jokes ("…including ours, which does not exist" was taken out of Dr!nk's).
 
 ## Posts
 
 - `_posts/YYYY-MM-DD-slug.md`; the slug is the address (`/slug/`). Front matter: `title`, `subtitle`, `author: Ben`, `date`, `category` (app posts: `Apps`), `excerpt`. Quote values with a colon.
+- The newest post with a `home_image` (and `home_image_alt`) gets the big lilac tile on the homepage; the rest are listed under "More posts". Optional `home_title` replaces the title there.
 - The `excerpt` is the homepage and LinkedIn preview text, so it should read as a hook.
 - A post can't share a slug with a page: the Feeeds! post is `feeeds-app` because `/feeeds/` is the app page. Name launch posts `<app>-app`.
 - Always give images real alt text.
