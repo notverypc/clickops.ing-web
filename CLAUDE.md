@@ -4,8 +4,8 @@ Ben's blog and app site: Jekyll on GitHub Pages (`notverypc/clickops.ing-web`), 
 
 ## Tasks
 
-- Add any tasks for this project to the "🕸️ clickops.ing" project in Todoist, using the Todoist connector.
-- Feeeds! app tasks go in "📰 Feeeds!" instead.
+- Add any tasks for this project to the "🕸️ clickops.ing" project in Things (in the 🕵️‍♂️ Side Hustle area), using the Things tools.
+- Feeeds! app tasks go in "🗞️ Feeeds!" instead.
 
 ## Commands
 
