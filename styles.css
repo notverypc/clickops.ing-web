@@ -803,6 +803,20 @@ html.dark .shot-dark {
   gap: 0.75rem;
 }
 
+/* Deeper cards in dark mode. !important because the light colours are inline. */
+html.dark .app-card {
+  --tile: var(--card-dark) !important;
+  --tile-dark: var(--card-dark) !important;
+  --ink: var(--card-ink-dark) !important;
+}
+
+/* Room for three lines, so the phones line up across the row */
+@media (min-width: 1000px) {
+  .app-card h2 + p {
+    min-height: 3lh;
+  }
+}
+
 .app-card h2 {
   margin-top: 0.5rem;
 }
