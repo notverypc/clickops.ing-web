@@ -17,6 +17,7 @@ Ben's blog and app site: Jekyll on GitHub Pages (`notverypc/clickops.ing-web`), 
 
 - Every change goes on a branch and in through a PR. Ben merges, or asks Claude to: use merge commits, `gh pr merge <n> --merge --delete-branch`, after the build check passes.
 - Before pushing more to a PR branch, check the PR is still open (`gh pr view <n> --json state`). #38 was merged before a later commit was pushed, and that commit needed its own PR (#39).
+- After a merge, wait for the Pages deploy, then check https://clickops.ing itself before saying it's live.
 
 ## Layout
 
@@ -28,6 +29,7 @@ Ben's blog and app site: Jekyll on GitHub Pages (`notverypc/clickops.ing-web`), 
 - `_posts/`: blog posts; start from `_templates/post-template.md`.
 - `assets/images/<app>/`: icons and screenshots.
 - `styles.css`: the only stylesheet, light and dark (`html.dark`).
+- `_layouts/default.html` adds `?v=<build time>` to the stylesheet link. Keep it: without it browsers show new pages with old styles.
 
 ## Apps
 
@@ -65,3 +67,8 @@ Feeeds! is the display name (three e's and a "!"); the project, repo and bundle 
 ## Design
 
 - Ben is red/green colour blind: never use red or green alone to mean yes/no; pair colour with a word or symbol, and check text contrast (D!stance's activity chips needed black text).
+- Everything on a coloured tile follows the theme. Tags, menu links and buttons use `--pill` and `--pill-text`: white in light mode, near-black in dark. Don't colour them from the tile. The light/dark button stays navy in both.
+- In dark mode the homepage tiles stay bright, but the Apps page cards go deep (`card_dark`, `card_ink_dark`).
+- Check every visual change in light and dark, on the homepage, Apps, an app page and a post, at desktop and phone widths (390 and 320).
+- For headless Chrome screenshots, use a new `--user-data-dir` each run, or it can reuse the old stylesheet. Ben looks in Safari and on an iPad, which these don't cover, so say so.
+- Intro text puts the apps first, not "vibe coding".
